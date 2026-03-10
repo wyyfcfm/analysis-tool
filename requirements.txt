@@ -1,0 +1,15 @@
+# 核心依赖（必装）
+openai>=1.30.0          # LLM调用（支持所有OpenAI兼容接口）
+
+# 数据获取（按需安装）
+akshare>=1.12.0         # A股/港股/美股基础数据（免费）
+yfinance>=0.2.40        # 美股/港股数据（免费）
+requests>=2.31.0        # HTTP请求基础库
+
+# A股专业数据（有Token则自动启用，优先级高于AKShare）
+tushare>=1.4.0
+
+# 报告输出
+# markdown转PDF（可选）
+# weasyprint>=60.0
+baostock>=0.8.8

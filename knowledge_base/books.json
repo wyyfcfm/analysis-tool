@@ -1,0 +1,463 @@
+{
+  "layer_definitions": {
+    "competitive": "竞争层：分析行业结构、护城河来源、公司竞争定位。输出结论作为其他层的前提假设输入。",
+    "financial": "财务层：定量验证竞争优势是否反映在数字上，评估安全边际。",
+    "growth": "成长层：判断竞争优势能否持续增长，管理层是否能执行战略。",
+    "decision": "决策层：综合以上，给出具体的买入/持有/卖出建议和仓位管理。"
+  },
+  "books": [
+    {
+      "id": "competitive_strategy",
+      "title": "竞争战略",
+      "authors": ["迈克尔·波特"],
+      "year": 1980,
+      "school": "产业组织经济学",
+      "analysis_layer": "competitive",
+      "trigger_conditions": {
+        "analysis_stages": ["deep_research"],
+        "exclude_industries": ["financial", "utility_energy"],
+        "note": "金融和公用事业受强监管，五力分析适用性有限；其他行业深度研究阶段必须调用"
+      },
+      "core_philosophy": "行业结构决定长期盈利能力上限。通过分析五种竞争力量判断行业吸引力，企业必须选择明确的竞争定位（成本领先/差异化/专注）才能获得持续优势",
+      "key_principles": [
+        {
+          "id": "CPS_01",
+          "name": "五力模型",
+          "description": "行业盈利能力由五种力量决定：现有竞争者、潜在进入者、替代品、买方议价力、供方议价力",
+          "applicable_scenarios": ["行业吸引力判断", "投资标的筛选", "护城河定性"],
+          "sub_forces": {
+            "rivalry": "现有竞争者激烈程度：同质化程度、增长速度、退出壁垒",
+            "new_entrants": "进入壁垒：规模经济、品牌、资本需求、网络效应、政策许可",
+            "substitutes": "替代品威胁：替代品性价比趋势、买家转换意愿",
+            "buyer_power": "买方议价力：集中度、标准化程度、信息对称性",
+            "supplier_power": "供方议价力：集中度、差异化、前向整合威胁"
+          },
+          "scoring": "每项1-5分（1=威胁低/有利，5=威胁高/不利），总分5-25"
+        },
+        {
+          "id": "CPS_02",
+          "name": "三种通用竞争战略",
+          "description": "成本领先：全行业最低成本。差异化：全行业独特价值溢价。专注：细分市场的成本领先或差异化",
+          "applicable_scenarios": ["公司战略评估", "可持续性判断"],
+          "investment_implication": "夹在中间（stuck in middle）的公司没有持续竞争优势，长期盈利能力不稳定"
+        },
+        {
+          "id": "CPS_03",
+          "name": "结构性壁垒",
+          "description": "进入壁垒的六大来源：规模经济、产品差异化、资本需求、转换成本、独特渠道、政策优势",
+          "applicable_scenarios": ["护城河宽度评估", "成长持续性判断"],
+          "metrics": ["市场份额稳定性", "新进入者成功率", "产能利用率"]
+        },
+        {
+          "id": "CPS_04",
+          "name": "行业演化与战略调整",
+          "description": "行业从导入期→成长期→成熟期→衰退期，不同阶段五力结构不同，需要动态评估",
+          "applicable_scenarios": ["长期持有判断", "行业生命周期定位"],
+          "metrics": ["行业增速vs GDP", "行业集中度趋势(CR5)", "产品标准化程度"]
+        }
+      ],
+      "cross_layer_outputs": {
+        "to_financial_layer": "五力总分 → 行业吸引力系数 → 调整要求的安全边际幅度",
+        "to_growth_layer": "进入壁垒强度 → 成长确定性系数 → 调整DCF终值假设",
+        "to_decision_layer": "通用战略类型 → 是否有可持续护城河 → 调整持仓周期建议"
+      },
+      "conflicts_with": {
+        "security_analysis": {
+          "topic": "行业吸引力 vs 单股价值",
+          "description": "波特认为应选择进入吸引力高的行业；格雷厄姆认为即使在糟糕行业也能找到低估股",
+          "resolution": "两者均正确但层次不同：波特决定天花板，格雷厄姆决定地板。理想目标：好行业中的低估股"
+        }
+      }
+    },
+    {
+      "id": "competitive_advantage",
+      "title": "竞争优势",
+      "authors": ["迈克尔·波特"],
+      "year": 1985,
+      "school": "产业组织经济学",
+      "analysis_layer": "competitive",
+      "trigger_conditions": {
+        "analysis_stages": ["deep_research"],
+        "exclude_industries": ["financial"],
+        "note": "金融行业价值链分析意义有限；其他行业用于深度理解公司竞争优势来源"
+      },
+      "core_philosophy": "竞争优势来自企业活动系统的整体协同，而非单一资源。价值链分析揭示成本优势和差异化优势的真实来源，价值链整合程度决定优势可持续性",
+      "key_principles": [
+        {
+          "id": "CA_01",
+          "name": "价值链分析",
+          "description": "将企业活动分为主要活动（内部后勤、生产运营、外部后勤、市场销售、售后服务）和支持活动（基础设施、人力资源、技术开发、采购）",
+          "applicable_scenarios": ["竞争优势来源识别", "成本结构分析", "差异化来源验证"],
+          "investment_implication": "ROE持续高于同行的公司，其价值链中必有某个环节形成了难以复制的优势"
+        },
+        {
+          "id": "CA_02",
+          "name": "成本驱动因素",
+          "description": "10种成本驱动因素：规模、学习、产能利用率、关联关系、整合程度、时机、自主性、地理位置、政策因素、制度因素",
+          "applicable_scenarios": ["成本领先战略可持续性评估", "毛利率保护能力"],
+          "metrics": ["毛利率 vs 行业均值", "单位成本趋势", "规模扩张时的成本弹性"]
+        },
+        {
+          "id": "CA_03",
+          "name": "差异化驱动因素",
+          "description": "差异化来源：政策选择（产品功能/服务质量）、关联关系、时机、地理位置、整合程度、学习、规模",
+          "applicable_scenarios": ["差异化溢价可持续性", "定价权评估"],
+          "metrics": ["价格溢价率 vs 同类产品", "客户留存率", "NPS净推荐值"]
+        },
+        {
+          "id": "CA_04",
+          "name": "价值链整合与边界",
+          "description": "纵向整合（控制上下游）vs 外包（专注核心）的战略选择，影响成本结构和竞争壁垒",
+          "applicable_scenarios": ["商业模式评估", "供应链风险判断"],
+          "metrics": ["垂直整合程度", "核心业务占比", "关键供应商集中度"]
+        },
+        {
+          "id": "CA_05",
+          "name": "竞争优势的可持续性",
+          "description": "优势持久性取决于：模仿难度、替代难度、竞争对手能力水平。三者共同决定护城河宽度",
+          "applicable_scenarios": ["费雪长期持有判断", "卡拉曼安全边际调整"],
+          "metrics": ["同类公司ROE收敛速度", "专利/品牌/网络效应强度", "模仿成功率"]
+        }
+      ],
+      "cross_layer_outputs": {
+        "to_financial_layer": "价值链强点识别 → 解释ROE/毛利率高于行业的原因 → 验证财务数字的可持续性",
+        "to_growth_layer": "差异化驱动因素分析 → 费雪15要点中'研发效率'和'销售能力'的深度验证",
+        "to_decision_layer": "优势可持续性评分 → 调整卡拉曼/费雪的持仓周期和卖出标准"
+      },
+      "conflicts_with": {
+        "common_stocks": {
+          "topic": "定性调研深度",
+          "description": "费雪用Scuttlebutt访谈验证竞争优势；波特用系统价值链分析。两者方法论不同但目标一致",
+          "resolution": "波特价值链提供结构化框架，费雪Scuttlebutt提供一手信息验证。两者互补使用：先价值链定位，再Scuttlebutt验证"
+        }
+      }
+    },
+    {
+      "id": "security_analysis",
+      "title": "证券分析",
+      "authors": ["本杰明·格雷厄姆", "戴维·多德"],
+      "year": 1934,
+      "school": "价值投资",
+      "analysis_layer": "financial",
+      "core_philosophy": "通过严格的基本面分析寻找市场价格低于内在价值的证券，用安全边际保护本金",
+      "key_principles": [
+        {
+          "id": "SA_01",
+          "name": "内在价值分析",
+          "description": "证券的内在价值由其未来现金流、资产质量和盈利能力决定，独立于市场价格存在",
+          "applicable_scenarios": ["股票估值", "债券分析", "企业并购评估"],
+          "metrics": ["净资产值", "历史盈利均值", "股息折现", "清算价值"]
+        },
+        {
+          "id": "SA_02",
+          "name": "安全边际",
+          "description": "买入价格应大幅低于内在价值，建议折价30%-50%以上，为判断失误留下缓冲空间",
+          "applicable_scenarios": ["买入时机判断", "仓位控制"],
+          "metrics": ["价格/内在价值比", "市净率", "市盈率"]
+        },
+        {
+          "id": "SA_03",
+          "name": "定量分析优先",
+          "description": "投资决策必须基于可量化的财务数据，而非定性描述或市场传言",
+          "applicable_scenarios": ["选股筛选", "风险评估"],
+          "metrics": ["流动比率", "负债率", "覆盖率", "EPS稳定性"]
+        },
+        {
+          "id": "SA_04",
+          "name": "区分投机与投资",
+          "description": "投资需承诺本金安全并获得适当回报，其余皆为投机。分析师须严守两者界限",
+          "applicable_scenarios": ["投资组合分类", "风险定性"],
+          "metrics": ["本金保护程度", "收益可预测性"]
+        },
+        {
+          "id": "SA_05",
+          "name": "债券优先于股票",
+          "description": "固定收益证券在资本结构中优先受偿，分析债券需核查利息覆盖倍数和资产担保",
+          "applicable_scenarios": ["债券投资", "资产配置", "破产风险评估"],
+          "metrics": ["利息覆盖倍数(≥5x)", "固定费用覆盖率", "担保资产比率"]
+        },
+        {
+          "id": "SA_06",
+          "name": "均值回归与历史盈利",
+          "description": "用7-10年平均盈利替代单年盈利估值，平滑周期影响，提高估值可靠性",
+          "applicable_scenarios": ["周期性行业估值", "大宗商品相关企业"],
+          "metrics": ["10年平均EPS", "席勒市盈率(CAPE)"]
+        }
+      ],
+      "industry_notes": {
+        "cyclical": "重点用均值盈利和清算价值，避免峰值盈利估值",
+        "financial": "关注资产质量和准备金充足率",
+        "utility": "侧重固定费用覆盖率和债券评级",
+        "manufacturing": "重视有形资产价值和流动性"
+      },
+      "conflicts_with": {
+        "growth_stock_investor": {
+          "topic": "成长性溢价",
+          "description": "格雷厄姆不愿为未来成长支付高溢价，费雪则认为优秀成长股值得高PE",
+          "resolution": "对成熟稳定行业用格雷厄姆标准；对高确定性成长行业可参考费雪框架"
+        }
+      }
+    },
+    {
+      "id": "intelligent_investor",
+      "title": "聪明的投资者",
+      "authors": ["本杰明·格雷厄姆"],
+      "year": 1949,
+      "school": "价值投资（散户实践版）",
+      "analysis_layer": "decision",
+      "core_philosophy": "将投资者分为防御型和进取型，通过纪律、分散和安全边际，让普通投资者在市场中稳定获利",
+      "key_principles": [
+        {
+          "id": "II_01",
+          "name": "防御型vs进取型投资者",
+          "description": "防御型追求安全与免于操心，持有低成本指数基金+高级债券；进取型主动寻找低估股，需投入大量时间",
+          "applicable_scenarios": ["投资者画像匹配", "策略制定"],
+          "metrics": ["时间投入度", "风险承受度", "资金规模"]
+        },
+        {
+          "id": "II_02",
+          "name": "市场先生比喻",
+          "description": "市场是情绪化的合伙人每天报价，聪明投资者利用其过激情绪而非被其支配",
+          "applicable_scenarios": ["择时判断", "情绪管理", "逆向投资"],
+          "metrics": ["市场PE vs 历史均值", "股债收益率对比", "恐慌/贪婪指数"]
+        },
+        {
+          "id": "II_03",
+          "name": "防御型选股七标准",
+          "description": "①适当规模；②强劲财务；③持续股息≥20年；④最近10年无亏损；⑤10年EPS增长≥1/3；⑥股价≤1.5净资产；⑦PE≤15",
+          "applicable_scenarios": ["防御型组合筛选"],
+          "metrics": ["净资产规模", "流动比率≥2", "连续股息年数", "历史EPS轨迹", "PB≤1.5", "PE≤15"]
+        },
+        {
+          "id": "II_04",
+          "name": "股债再平衡",
+          "description": "股票占比25%-75%动态调整，市场高估时降股增债，市场低估时增股降债",
+          "applicable_scenarios": ["资产配置", "仓位管理"],
+          "metrics": ["当前市场整体PE", "债券收益率", "股票风险溢价"]
+        },
+        {
+          "id": "II_05",
+          "name": "通胀对冲",
+          "description": "股票长期是对抗通胀的有效工具，但短期保护有限；TIPS和实物资产可作补充",
+          "applicable_scenarios": ["高通胀环境", "长期资产配置"],
+          "metrics": ["CPI", "实际收益率", "股票名义vs实际回报"]
+        },
+        {
+          "id": "II_06",
+          "name": "格雷厄姆数值",
+          "description": "合理价格 = √(22.5 × EPS × BVPS)，作为快速估值的粗略标准",
+          "applicable_scenarios": ["初步筛选", "快速估值"],
+          "metrics": ["Graham Number", "与市价对比折价率"]
+        }
+      ],
+      "industry_notes": {
+        "defensive_investor": "优先消费必需品、公用事业等防御性板块",
+        "enterprising_investor": "可涉足特殊情况、低价股、成长股"
+      },
+      "conflicts_with": {
+        "common_stocks": {
+          "topic": "成长股估值",
+          "description": "格雷厄姆对高PE成长股保持警惕，费雪认为值得买入",
+          "resolution": "用PEG修正，PEG<1时两种框架均可接受"
+        }
+      }
+    },
+    {
+      "id": "margin_of_safety",
+      "title": "安全边际",
+      "authors": ["塞思·卡拉曼"],
+      "year": 1991,
+      "school": "价值投资（机构实践版）",
+      "analysis_layer": "decision",
+      "core_philosophy": "绝对规避本金永久性损失，只在价格提供充分安全边际时出手，宁愿持有现金等待机会",
+      "key_principles": [
+        {
+          "id": "MOS_01",
+          "name": "本金永久损失是最大风险",
+          "description": "区分价格波动风险（暂时）和本金永久损失风险（致命）。投资失败的根本是支付了过高价格",
+          "applicable_scenarios": ["风险定义", "止损标准", "仓位规模"],
+          "metrics": ["最大回撤", "价格vs清算价值", "偿债能力"]
+        },
+        {
+          "id": "MOS_02",
+          "name": "催化剂思维",
+          "description": "低估值本身不够，还需识别价值实现的催化剂：资产重组、管理层变动、业务剥离、回购等",
+          "applicable_scenarios": ["特殊事件投资", "企业重组", "退市/并购"],
+          "metrics": ["预期催化剂时间线", "管理层持股比例", "股东回购计划"]
+        },
+        {
+          "id": "MOS_03",
+          "name": "机会成本意识",
+          "description": "现金也是一种投资选择。无充分安全边际时持有现金优于勉强买入",
+          "applicable_scenarios": ["择时", "现金管理", "组合构建"],
+          "metrics": ["无风险收益率", "组合整体安全边际均值", "机会密度"]
+        },
+        {
+          "id": "MOS_04",
+          "name": "复杂情境与被遗忘资产",
+          "description": "机构投资者的强制卖出、破产重组、分拆上市等场景可创造超额机会",
+          "applicable_scenarios": ["特殊情况投资", "困境债务", "分拆套利"],
+          "metrics": ["资产清算价值", "债务结构", "优先级受偿顺序"]
+        },
+        {
+          "id": "MOS_05",
+          "name": "估值多角度交叉验证",
+          "description": "同时使用NPV、清算价值、市场比较法三种方法，三者结论相近才具高可信度",
+          "applicable_scenarios": ["估值", "买入决策"],
+          "metrics": ["DCF内在价值", "清算价值", "可比公司乘数"]
+        },
+        {
+          "id": "MOS_06",
+          "name": "组合集中 + 纪律分散",
+          "description": "集中持仓获取超额收益，但同时确保不同安全边际来源间足够分散",
+          "applicable_scenarios": ["组合构建", "仓位管理"],
+          "metrics": ["持仓集中度", "行业相关性", "个股最大仓位≤10-15%"]
+        }
+      ],
+      "industry_notes": {
+        "distressed": "破产重组中寻找有形资产支撑的债券",
+        "real_estate": "清算价值分析尤为适用",
+        "financial": "谨慎对待，资产质量难以量化"
+      },
+      "conflicts_with": {
+        "common_stocks": {
+          "topic": "等待现金 vs 持续投资",
+          "description": "卡拉曼愿意持大量现金等待机会，费雪建议优秀公司持有期间永远不卖",
+          "resolution": "取决于投资者目标：绝对收益用卡拉曼；相对收益+长期复利用费雪"
+        }
+      }
+    },
+    {
+      "id": "common_stocks",
+      "title": "怎样选择成长股",
+      "authors": ["菲利普·费雪"],
+      "year": 1958,
+      "school": "成长型价值投资",
+      "analysis_layer": "growth",
+      "core_philosophy": "通过scuttlebutt（闲聊调研）深度调研公司质量，买入并长期持有少数几家卓越企业",
+      "key_principles": [
+        {
+          "id": "CS_01",
+          "name": "十五要点选股法",
+          "description": "①市场潜力是否够大；②管理层改进产品/开发新品的决心；③研发效率；④销售能力；⑤利润率是否可持续；⑥劳资关系；⑦管理层深度；⑧成本分析能力；⑨同业关系；⑩短期or长期利润导向；⑪财务透明度；⑫诚信",
+          "applicable_scenarios": ["成长型公司评估", "管理层尽调"],
+          "metrics": ["研发投入比", "员工流失率", "管理层薪酬结构", "资本回报率趋势"]
+        },
+        {
+          "id": "CS_02",
+          "name": "Scuttlebutt调研法",
+          "description": "广泛访谈竞争对手、供应商、客户、前员工，从多方信息源拼出真实图景",
+          "applicable_scenarios": ["深度尽调", "竞争格局分析"],
+          "metrics": ["定性信息一致性", "竞争对手评价", "客户留存与满意度"]
+        },
+        {
+          "id": "CS_03",
+          "name": "买入时机：市场误解时",
+          "description": "最佳买点在市场因短期利空过度悲观时；不要因为股价已涨而错过真正优秀的公司",
+          "applicable_scenarios": ["买入时机", "逆向操作"],
+          "metrics": ["事件性下跌幅度", "基本面是否改变", "PE相对行业折价"]
+        },
+        {
+          "id": "CS_04",
+          "name": "长期持有，极少卖出",
+          "description": "卖出只有三种理由：①公司基本面恶化；②发现更好的替代；③买入时判断错误。涨价本身不是卖出理由",
+          "applicable_scenarios": ["卖出决策", "仓位管理"],
+          "metrics": ["ROE趋势", "竞争护城河变化", "管理层诚信度"]
+        },
+        {
+          "id": "CS_05",
+          "name": "集中投资",
+          "description": "理想持仓10-20只，深入了解每一家。过度分散是无知的掩护",
+          "applicable_scenarios": ["组合构建"],
+          "metrics": ["持仓数量", "对每家公司的了解深度"]
+        },
+        {
+          "id": "CS_06",
+          "name": "成长性估值容忍度",
+          "description": "对于真正卓越的成长公司，在合理（而非最便宜）价格买入是明智的，不必等到极度低估",
+          "applicable_scenarios": ["成长股估值", "买入决策"],
+          "metrics": ["PEG比率", "未来5年EPS CAGR预测", "可持续ROE"]
+        }
+      ],
+      "industry_notes": {
+        "technology": "最适用；研发能力和市场扩张是核心",
+        "consumer": "品牌护城河和渠道控制力是关键",
+        "industrial": "管理层质量和成本优势是重点",
+        "cyclical": "慎用，成长逻辑在周期顶部可能失效"
+      },
+      "conflicts_with": {
+        "security_analysis": {
+          "topic": "分散vs集中",
+          "description": "格雷厄姆主张广泛分散降低个股风险，费雪主张集中在深研的少数优秀公司",
+          "resolution": "规模较大的机构适合分散；个人投资者可在深度调研基础上适度集中"
+        }
+      }
+    },
+    {
+      "id": "walter_schloss",
+      "title": "沃尔特·施洛斯文集",
+      "authors": ["沃尔特·施洛斯"],
+      "year": 2008,
+      "school": "纯粹价值投资（极简版）",
+      "analysis_layer": "financial",
+      "core_philosophy": "用极简指标寻找净资产打折股，广泛分散，不依赖内幕信息，靠纪律和耐心跑赢市场",
+      "key_principles": [
+        {
+          "id": "WS_01",
+          "name": "低价净资产买入",
+          "description": "寻找股价低于账面净资产（PB<1）的股票，有形净资产折价买入提供内在安全垫",
+          "applicable_scenarios": ["价值筛选", "初步选股"],
+          "metrics": ["PB比率", "有形净资产", "净现金持仓"]
+        },
+        {
+          "id": "WS_02",
+          "name": "广泛分散，不集中押注",
+          "description": "同时持有80-100只股票，任何单只不超过组合的2-3%。不预测市场，靠分散消化个股风险",
+          "applicable_scenarios": ["组合构建", "风险管理"],
+          "metrics": ["最大单仓占比", "持仓数量", "行业集中度"]
+        },
+        {
+          "id": "WS_03",
+          "name": "不依赖管理层关系",
+          "description": "仅用公开数据分析，不寻求内幕信息，不与管理层过多交流，避免主观偏见",
+          "applicable_scenarios": ["信息来源规范", "合规操作"],
+          "metrics": ["公开财务数据", "13F持仓披露", "年报/10-K"]
+        },
+        {
+          "id": "WS_04",
+          "name": "耐心等待价值回归",
+          "description": "平均持股3-5年，等待市场重新认识公司价值。不追热点，不频繁换仓",
+          "applicable_scenarios": ["持仓周期", "心理管理"],
+          "metrics": ["持股周期", "换手率", "平均回报实现时间"]
+        },
+        {
+          "id": "WS_05",
+          "name": "低负债优先",
+          "description": "偏好低债务甚至零债务公司，避免财务困境风险。负债是价值陷阱的放大器",
+          "applicable_scenarios": ["风险过滤", "熊市组合"],
+          "metrics": ["资产负债率≤30%", "净现金状态", "利息覆盖倍数"]
+        },
+        {
+          "id": "WS_06",
+          "name": "忽略宏观，专注个股",
+          "description": "不预测利率、汇率、经济周期，宏观预测不可靠；专注单个公司的资产和盈利",
+          "applicable_scenarios": ["投资哲学", "分析边界"],
+          "metrics": ["个股PB", "个股EPS", "公司现金流"]
+        }
+      ],
+      "industry_notes": {
+        "general": "策略行业无关，但更适合资产密集型行业",
+        "technology": "慎用：无形资产比重高，账面价值失真",
+        "financial": "需调整：金融公司的账面价值有特殊含义",
+        "real_estate": "适用：资产有形，账面价值相对可靠"
+      },
+      "conflicts_with": {
+        "common_stocks": {
+          "topic": "分散vs集中 + 质量vs价格",
+          "description": "施洛斯80-100只广泛分散；费雪10-20只深研集中。施洛斯买便宜资产；费雪买优质公司",
+          "resolution": "两种策略历史上均有效。施洛斯适合无暇深研者；费雪适合能做深度调研者"
+        }
+      }
+    }
+  ]
+}

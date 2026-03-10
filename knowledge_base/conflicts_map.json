@@ -1,0 +1,273 @@
+{
+  "conflict_resolution_meta": {
+    "description": "当不同书籍原则发生冲突时，依据投资情境、投资者类型和市场环境选择适用框架",
+    "resolution_priority": ["投资者类型", "市场环境", "行业特征", "持仓周期"]
+  },
+  "conflicts": [
+    {
+      "id": "C_01",
+      "topic": "集中持仓 vs 广泛分散",
+      "positions": {
+        "集中派": {
+          "books": ["怎样选择成长股"],
+          "stance": "10-20只深研公司，集中持仓获取超额收益",
+          "logic": "深度了解少数公司，确定性高于分散带来的均值化"
+        },
+        "分散派": {
+          "books": ["沃尔特·施洛斯文集"],
+          "stance": "80-100只广泛分散，靠统计优势获利",
+          "logic": "无法预测个股，分散消化不确定性"
+        }
+      },
+      "resolution": {
+        "rule": "根据投资者的调研能力和时间投入决定",
+        "cases": [
+          {
+            "condition": "investor_type == '专业投资者' AND time_investment == '充足'",
+            "recommendation": "集中策略（费雪）",
+            "reasoning": "有能力做深度调研时，集中优于分散"
+          },
+          {
+            "condition": "investor_type == '普通投资者' OR time_investment == '有限'",
+            "recommendation": "分散策略（施洛斯）",
+            "reasoning": "无暇深研时，分散是更可靠的风险控制手段"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C_02",
+      "topic": "成长溢价 vs 严格低估",
+      "positions": {
+        "成长溢价派": {
+          "books": ["怎样选择成长股"],
+          "stance": "优秀成长公司值得合理估值（甚至高PE）买入",
+          "logic": "长期成长的复利效应可弥补短期高估值"
+        },
+        "严格低估派": {
+          "books": ["证券分析", "聪明的投资者", "沃尔特·施洛斯文集"],
+          "stance": "必须在充分安全边际下买入，不为未来成长支付过高溢价",
+          "logic": "未来成长不确定，过高买入价格是永久损失的最大来源"
+        }
+      },
+      "resolution": {
+        "rule": "用PEG和行业护城河宽度做调和",
+        "cases": [
+          {
+            "condition": "PEG < 1 AND moat == '宽护城河' AND growth_visibility == '高'",
+            "recommendation": "接受适度估值溢价（费雪框架）",
+            "reasoning": "PEG<1时成长股估值合理，宽护城河降低成长不确定性"
+          },
+          {
+            "condition": "PEG > 1.5 OR moat == '无护城河'",
+            "recommendation": "严格安全边际（格雷厄姆框架）",
+            "reasoning": "高估值+弱护城河组合是价值陷阱的高发区"
+          },
+          {
+            "condition": "PEG 1-1.5 AND moat == '窄护城河'",
+            "recommendation": "折中：要求更多催化剂确认（卡拉曼框架）",
+            "reasoning": "中间地带需要催化剂提升确定性"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C_03",
+      "topic": "卖出标准",
+      "positions": {
+        "永久持有派": {
+          "books": ["怎样选择成长股"],
+          "stance": "优秀公司几乎不卖出，涨价不是卖出理由",
+          "logic": "频繁换仓损耗复利，税收成本侵蚀收益"
+        },
+        "主动卖出派": {
+          "books": ["安全边际", "证券分析"],
+          "stance": "达到内在价值时卖出，等待新的安全边际机会",
+          "logic": "达到公允价值后继续持有不再有安全边际保护"
+        }
+      },
+      "resolution": {
+        "rule": "基于公司质量等级和当前估值偏离程度",
+        "cases": [
+          {
+            "condition": "company_quality == '顶级' AND price_to_iv_ratio < 1.5",
+            "recommendation": "不卖出（费雪标准）",
+            "reasoning": "顶级公司估值合理时无需套现"
+          },
+          {
+            "condition": "company_quality == '顶级' AND price_to_iv_ratio > 2.0",
+            "recommendation": "减仓30-50%（折中）",
+            "reasoning": "极度高估时降低回撤风险，同时保留部分仓位享受继续成长"
+          },
+          {
+            "condition": "company_quality == '普通' AND price >= iv",
+            "recommendation": "全部卖出（格雷厄姆/卡拉曼标准）",
+            "reasoning": "普通公司没有理由在公允价值以上持有"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C_04",
+      "topic": "定量分析 vs 定性分析权重",
+      "positions": {
+        "定量优先派": {
+          "books": ["证券分析", "沃尔特·施洛斯文集"],
+          "stance": "财务数字是唯一可靠的分析基础",
+          "logic": "定性判断主观易错，数字造假成本高"
+        },
+        "定性优先派": {
+          "books": ["怎样选择成长股"],
+          "stance": "公司文化、管理层质量和竞争格局比数字更重要",
+          "logic": "数字反映过去，定性判断预测未来"
+        }
+      },
+      "resolution": {
+        "rule": "两阶段分析：定量筛选+定性确认",
+        "cases": [
+          {
+            "condition": "analysis_stage == '初步筛选'",
+            "recommendation": "定量优先（证券分析/施洛斯）",
+            "reasoning": "大量标的中快速过滤，数字更高效"
+          },
+          {
+            "condition": "analysis_stage == '深度研究'",
+            "recommendation": "定性为主（费雪）",
+            "reasoning": "通过scuttlebutt验证数字背后的竞争壁垒和管理层质量"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C_05",
+      "topic": "持有现金 vs 满仓投资",
+      "positions": {
+        "现金等待派": {
+          "books": ["安全边际"],
+          "stance": "无充分机会时宁持现金，不勉强买入",
+          "logic": "糟糕的买入是本金损失的来源，现金保留选择权"
+        },
+        "始终投资派": {
+          "books": ["怎样选择成长股", "聪明的投资者"],
+          "stance": "长期看股票优于现金，不应试图择时",
+          "logic": "现金拖累长期收益，错过最佳时机代价更大"
+        }
+      },
+      "resolution": {
+        "rule": "基于市场整体估值水平动态决策",
+        "cases": [
+          {
+            "condition": "market_cape > 25 AND opportunity_count < 5",
+            "recommendation": "提高现金比例至20-30%（卡拉曼）",
+            "reasoning": "高估市场中合理安全边际机会稀缺"
+          },
+          {
+            "condition": "market_cape < 15 OR market_in_panic",
+            "recommendation": "降低现金至最低，积极建仓",
+            "reasoning": "低估市场中机会丰富，现金机会成本高"
+          }
+        ]
+      }
+    }
+  ],
+
+  "cross_layer_conflicts": {
+    "description": "竞争层（波特）与投资层（价值投资各书）之间的跨层冲突及调和规则",
+    "conflicts": [
+      {
+        "id": "CLC_01",
+        "topic": "行业吸引力 vs 个股低估",
+        "layers": ["竞争层", "财务层"],
+        "porter_view": "优先进入五力结构好的行业（高吸引力），行业结构决定长期回报上限",
+        "graham_view": "即使在糟糕行业也能找到低估股，价格足够低时行业不重要",
+        "resolution": {
+          "principle": "两者均正确但层次不同：波特决定天花板，格雷厄姆决定地板",
+          "cases": [
+            {
+              "condition": "industry_attractiveness == 'high' AND price < iv * 0.7",
+              "recommendation": "强烈推荐：好行业低估股，两个框架均支持",
+              "adjusted_safety_margin": "标准（竞争层下调5%）"
+            },
+            {
+              "condition": "industry_attractiveness == 'low' AND price < iv * 0.5",
+              "recommendation": "谨慎：差行业但深度折价，需要催化剂（卡拉曼框架）",
+              "adjusted_safety_margin": "提高至40-50%，且要求催化剂确认"
+            },
+            {
+              "condition": "industry_attractiveness == 'very_low' AND price >= iv * 0.7",
+              "recommendation": "回避：行业结构极差且没有充分折价，所有框架均不支持",
+              "adjusted_safety_margin": "不适用"
+            }
+          ]
+        }
+      },
+      {
+        "id": "CLC_02",
+        "topic": "差异化战略溢价 vs 格雷厄姆安全边际",
+        "layers": ["竞争层", "决策层"],
+        "porter_view": "成功的差异化战略可持续，公司理应获得估值溢价",
+        "klarman_view": "无论竞争优势多强，买入价格过高是本金永久损失的最大来源",
+        "resolution": {
+          "principle": "竞争层调整安全边际幅度，但不取消安全边际",
+          "formula": "实际要求安全边际 = 基准30% + 五力调整(-5%~+20%) + 市场调整",
+          "note": "宽护城河最多将安全边际基准降至25%，不能降至0%"
+        }
+      },
+      {
+        "id": "CLC_03",
+        "topic": "费雪永久持有 vs 卡拉曼催化剂退出",
+        "layers": ["成长层", "决策层"],
+        "fisher_view": "在优秀公司战略执行期间永远不卖，频繁换仓损耗复利",
+        "klarman_view": "低估值本身不够，需要识别价值实现的催化剂；差行业中需要退出时机",
+        "resolution": {
+          "principle": "用竞争层的行业吸引力区分",
+          "cases": [
+            {
+              "condition": "industry_attractiveness == 'high' AND moat_width == 'wide'",
+              "recommendation": "费雪框架主导：长期持有，战略执行期间不卖",
+              "holding_guidance": "5-10年以上"
+            },
+            {
+              "condition": "industry_attractiveness IN ('low', 'very_low')",
+              "recommendation": "卡拉曼框架主导：识别催化剂，实现价值后退出",
+              "holding_guidance": "事件驱动型，1-3年目标"
+            }
+          ]
+        }
+      },
+      {
+        "id": "CLC_04",
+        "topic": "波特价值链分析 vs 费雪Scuttlebutt调研",
+        "layers": ["竞争层", "成长层"],
+        "porter_view": "系统性价值链框架优先，结构分析揭示竞争优势的真实来源",
+        "fisher_view": "一手信息（客户/供应商/竞争对手访谈）比框架分析更可靠、更准确",
+        "resolution": {
+          "principle": "两步法：波特定位方向，费雪验证深度",
+          "step1": "用价值链框架确定竞争优势所在的活动环节（哪里重要？）",
+          "step2": "用Scuttlebutt访谈验证该环节优势的真实程度（优势多稳固？）",
+          "note": "Scuttlebutt的访谈问题应由价值链分析结论来决定重点方向"
+        }
+      },
+      {
+        "id": "CLC_05",
+        "topic": "施洛斯低PB分散 vs 竞争层宽护城河集中",
+        "layers": ["财务层", "竞争层"],
+        "schloss_view": "低PB广泛分散，不需要深度理解每家公司竞争优势",
+        "competitive_view": "宽护城河公司值得集中持有，过度分散稀释了最优质资产的权重",
+        "resolution": {
+          "principle": "按竞争层置信度选择策略",
+          "cases": [
+            {
+              "condition": "competitive_analysis_confidence == 'high' AND moat_width == 'wide'",
+              "recommendation": "集中持有（费雪框架），竞争层高置信度确认护城河时，分散是浪费"
+            },
+            {
+              "condition": "competitive_analysis_confidence == 'low' OR moat_width == 'unknown'",
+              "recommendation": "分散持有（施洛斯框架），无法确认护城河时，统计分散优于押注"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

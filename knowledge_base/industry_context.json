@@ -1,0 +1,145 @@
+{
+  "description": "不同行业和市场情境下，优先采用的分析框架和关键指标",
+  "industries": [
+    {
+      "id": "technology",
+      "name": "科技/互联网",
+      "characteristics": ["轻资产", "高研发投入", "网络效应", "高成长波动", "无形资产主导"],
+      "primary_framework": ["怎样选择成长股"],
+      "secondary_framework": ["安全边际"],
+      "avoid_framework": ["沃尔特·施洛斯文集"],
+      "key_metrics": ["ARR/MRR增速", "毛利率趋势", "用户留存率(NRR)", "研发/收入比", "FCF margin"],
+      "valuation_methods": ["DCF（终值占比高）", "EV/Revenue（早期）", "EV/EBITDA（成熟期）"],
+      "red_flags": ["增速放缓但估值仍高", "FCF持续为负", "高管频繁离职", "竞争对手大幅降价"],
+      "notes": "PB完全失效；账面价值不代表实际竞争力。重点看研发转化率和客户获取成本(CAC)趋势"
+    },
+    {
+      "id": "financial",
+      "name": "银行/保险/金融",
+      "characteristics": ["高杠杆", "资产质量不透明", "强监管", "利差逻辑", "系统性风险关联"],
+      "primary_framework": ["证券分析", "聪明的投资者"],
+      "secondary_framework": ["安全边际"],
+      "avoid_framework": ["沃尔特·施洛斯文集"],
+      "key_metrics": ["ROE", "不良贷款率(NPL)", "拨备覆盖率≥150%", "核心资本充足率", "净息差(NIM)"],
+      "valuation_methods": ["PB法", "股息折现模型(DDM)", "剩余收益模型"],
+      "red_flags": ["NPL快速上升", "拨备覆盖率下降", "ROE低于资本成本", "激进扩张"],
+      "notes": "金融公司的PB需结合ROE理解：ROE>COE时PB>1合理。施洛斯的低PB筛选在此可能是价值陷阱"
+    },
+    {
+      "id": "cyclical",
+      "name": "周期性行业（大宗/化工/钢铁/航运）",
+      "characteristics": ["与经济周期强相关", "盈利波动极大", "资本密集", "商品价格主导"],
+      "primary_framework": ["证券分析", "沃尔特·施洛斯文集"],
+      "secondary_framework": ["聪明的投资者"],
+      "avoid_framework": ["怎样选择成长股"],
+      "key_metrics": ["历史10年均值EPS", "资产重置成本", "周期位置判断", "现金成本曲线排位"],
+      "valuation_methods": ["均值盈利PE", "资产重置成本", "EV/EBITDA穿越周期"],
+      "red_flags": ["周期高点用高PE买入", "负债率在周期顶部偏高", "产能大规模扩张"],
+      "notes": "最忌在周期高峰期用高盈利估值。逆向逻辑：PE极高（亏损边缘）时往往是买点，PE极低时往往是卖点"
+    },
+    {
+      "id": "consumer_staples",
+      "name": "消费必需品",
+      "characteristics": ["需求稳定", "品牌护城河", "定价权", "抗通胀", "现金流优质"],
+      "primary_framework": ["聪明的投资者", "怎样选择成长股"],
+      "secondary_framework": ["证券分析"],
+      "avoid_framework": [],
+      "key_metrics": ["品牌溢价率", "ROE持续性", "ROIC vs WACC", "自由现金流转化率", "股息增长历史"],
+      "valuation_methods": ["DCF", "股息折现", "PE历史均值比较"],
+      "red_flags": ["市占率下滑", "品牌价值减损", "渠道被替代（如电商冲击传统零售）"],
+      "notes": "格雷厄姆的防御型七标准在此行业高度适用。费雪的scuttlebutt对品牌调研也非常有效"
+    },
+    {
+      "id": "consumer_discretionary",
+      "name": "可选消费",
+      "characteristics": ["需求弹性大", "依赖消费信心", "品牌+渠道双重驱动", "周期敏感"],
+      "primary_framework": ["怎样选择成长股", "安全边际"],
+      "secondary_framework": ["聪明的投资者"],
+      "avoid_framework": [],
+      "key_metrics": ["同店销售增速(SSS)", "客单价趋势", "库存周转率", "线上线下渗透率"],
+      "valuation_methods": ["EV/EBITDA", "PE", "DCF（保守预测）"],
+      "red_flags": ["库存积压", "折扣促销频率上升", "消费信心指数下滑"],
+      "notes": "区分强品牌可选消费（接近必需品逻辑）和弱品牌可选消费（周期逻辑）"
+    },
+    {
+      "id": "industrial_manufacturing",
+      "name": "工业制造",
+      "characteristics": ["资本密集", "订单能见度高", "供应链管理关键", "可能有国产替代逻辑"],
+      "primary_framework": ["证券分析", "怎样选择成长股"],
+      "secondary_framework": ["沃尔特·施洛斯文集"],
+      "avoid_framework": [],
+      "key_metrics": ["在手订单/营收比", "产能利用率", "ROIC", "资本开支/折旧比", "成本竞争力排位"],
+      "valuation_methods": ["EV/EBITDA", "PE", "资产重置成本（重资产）"],
+      "red_flags": ["产能扩张叠加需求收缩", "原材料成本高企但无定价权", "客户集中度过高"],
+      "notes": "费雪的管理层调研在此行业极为重要，成本管理能力和技术壁垒是核心差异点"
+    },
+    {
+      "id": "real_estate",
+      "name": "房地产",
+      "characteristics": ["重资产", "杠杆高", "政策敏感", "现金流周期长"],
+      "primary_framework": ["安全边际", "证券分析"],
+      "secondary_framework": ["沃尔特·施洛斯文集"],
+      "avoid_framework": ["怎样选择成长股"],
+      "key_metrics": ["NAV折溢价", "债务/总资产", "土储成本vs当前市价", "现金短债比", "销售回款率"],
+      "valuation_methods": ["NAV估值", "RNAV", "P/NAV对比"],
+      "red_flags": ["短债覆盖率不足", "土储集中三四线", "杠杆率超行业均值", "预收款下滑"],
+      "notes": "卡拉曼的清算价值分析在此高度适用。房地产公司NAV打折越大，安全边际越足"
+    },
+    {
+      "id": "healthcare",
+      "name": "医疗健康/生物医药",
+      "characteristics": ["政策风险高", "研发pipeline是核心价值", "专利悬崖风险", "定价受管控"],
+      "primary_framework": ["怎样选择成长股", "安全边际"],
+      "secondary_framework": ["证券分析"],
+      "avoid_framework": ["沃尔特·施洛斯文集"],
+      "key_metrics": ["pipeline价值估算", "专利到期时间", "研发成功率", "医保谈判结果", "毛利率"],
+      "valuation_methods": ["分部估值(SOTP)", "Pipeline NPV", "EV/Sales（早期研发）"],
+      "red_flags": ["主力产品依赖单一药品", "临床失败率高于同类", "医保降价幅度超预期"],
+      "notes": "生物医药的PB和PE几乎无意义，需专业pipeline评估。卡拉曼的安全边际在此表现为确定性商业化产品的现有现金流"
+    },
+    {
+      "id": "utility_energy",
+      "name": "公用事业/能源",
+      "characteristics": ["稳定现金流", "高股息", "强监管", "资本密集", "需求刚性"],
+      "primary_framework": ["证券分析", "聪明的投资者"],
+      "secondary_framework": [],
+      "avoid_framework": ["怎样选择成长股"],
+      "key_metrics": ["股息率", "固定费用覆盖率≥3x", "监管回报率", "资产折旧年限", "债务评级"],
+      "valuation_methods": ["股息折现模型(DDM)", "债券类比估值", "EV/EBITDA"],
+      "red_flags": ["股息覆盖率下降至<1.5x", "监管政策不确定", "大规模负债融资"],
+      "notes": "格雷厄姆的债券分析逻辑在此完全适用。聪明投资者的股债再平衡框架在公用事业中效果最好"
+    }
+  ],
+  "market_environments": [
+    {
+      "id": "bull_market_late",
+      "name": "牛市后期（高估值市场）",
+      "cape_range": ">25",
+      "recommended_actions": ["提高安全边际要求", "增加现金比例", "偏向低PE防御股", "关注股息率"],
+      "primary_framework": ["安全边际", "聪明的投资者"],
+      "notes": "卡拉曼的现金等待策略和格雷厄姆的股债再平衡最适用"
+    },
+    {
+      "id": "bear_market",
+      "name": "熊市/市场恐慌",
+      "cape_range": "<15",
+      "recommended_actions": ["积极寻找安全边际标的", "关注清算价值", "逐步建仓"],
+      "primary_framework": ["证券分析", "安全边际", "沃尔特·施洛斯文集"],
+      "notes": "市场先生最恐慌时是格雷厄姆体系的最佳买入窗口"
+    },
+    {
+      "id": "high_inflation",
+      "name": "高通胀环境",
+      "recommended_actions": ["偏向有定价权的公司", "关注实物资产", "缩短持有期限债券"],
+      "primary_framework": ["怎样选择成长股", "聪明的投资者"],
+      "notes": "费雪的定价权分析框架和格雷厄姆的通胀对冲建议结合使用"
+    },
+    {
+      "id": "rate_rising",
+      "name": "加息周期",
+      "recommended_actions": ["降低高估值成长股仓位", "增加价值股比例", "关注银行受益于利差扩大"],
+      "primary_framework": ["证券分析", "聪明的投资者"],
+      "notes": "高利率直接压低DCF估值，格雷厄姆的资产价值法受影响较小"
+    }
+  ]
+}

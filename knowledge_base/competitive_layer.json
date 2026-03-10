@@ -1,0 +1,300 @@
+{
+  "description": "竞争层知识库：波特五力、价值链、通用战略的结构化规则，以及向投资层的概念映射",
+
+  "five_forces_scoring": {
+    "scale": "每项1-5分（1=对企业有利，5=对企业不利）",
+    "total_range": "5（极好）→ 25（极差）",
+    "industry_attractiveness": {
+      "5_to_10":  {"label": "极高吸引力", "moat_contribution": "wide",   "required_safety_margin_adj": -0.05},
+      "11_to_15": {"label": "中等吸引力", "moat_contribution": "narrow", "required_safety_margin_adj": 0.0},
+      "16_to_20": {"label": "低吸引力",   "moat_contribution": "narrow", "required_safety_margin_adj": 0.10},
+      "21_to_25": {"label": "极差吸引力", "moat_contribution": "none",   "required_safety_margin_adj": 0.20}
+    },
+    "forces": {
+      "rivalry": {
+        "name": "现有竞争者激烈程度",
+        "weight": 0.25,
+        "scoring_guide": {
+          "1": "寡头垄断，价格稳定，非价格竞争为主",
+          "2": "少数强势玩家，竞争有序",
+          "3": "中等竞争，偶有价格战",
+          "4": "激烈竞争，价格频繁下压",
+          "5": "恶性价格战，无差异同质化竞争"
+        },
+        "key_indicators": ["CR5行业集中度", "毛利率行业均值趋势", "广告/营收比"]
+      },
+      "new_entrants": {
+        "name": "潜在进入者威胁",
+        "weight": 0.25,
+        "scoring_guide": {
+          "1": "极高进入壁垒（监管许可+规模经济+品牌）",
+          "2": "较高壁垒，进入需大量资本或时间",
+          "3": "中等壁垒，有能力的大公司可跨界进入",
+          "4": "低壁垒，资本充足者可快速进入",
+          "5": "几乎无壁垒，随时有新进入者"
+        },
+        "key_indicators": ["近5年新进入者数量", "初始资本要求", "品牌建设周期"]
+      },
+      "substitutes": {
+        "name": "替代品威胁",
+        "weight": 0.20,
+        "scoring_guide": {
+          "1": "无有效替代品，或替代成本极高",
+          "2": "替代品存在但性价比差，用户粘性强",
+          "3": "部分场景有替代，用户按需切换",
+          "4": "替代品快速发展，性价比接近",
+          "5": "替代品已优于现有产品，用户正快速迁移"
+        },
+        "key_indicators": ["替代品价格趋势", "用户转换成本", "技术替代速度"]
+      },
+      "buyer_power": {
+        "name": "买方议价能力",
+        "weight": 0.15,
+        "scoring_guide": {
+          "1": "买方高度分散，无议价能力",
+          "2": "少数大客户但切换成本高",
+          "3": "中等集中度，有一定议价空间",
+          "4": "买方集中，可施压价格",
+          "5": "单一或少数买方主导定价"
+        },
+        "key_indicators": ["前5大客户收入占比", "客户转换成本", "客户集中度"]
+      },
+      "supplier_power": {
+        "name": "供方议价能力",
+        "weight": 0.15,
+        "scoring_guide": {
+          "1": "供方高度分散，大宗商品化原材料",
+          "2": "多家供应商可选，公司有谈判权",
+          "3": "少数关键供应商，关系平等",
+          "4": "少数垄断供应商，提价能力强",
+          "5": "单一关键供应商，完全受制于人"
+        },
+        "key_indicators": ["关键原材料供应商数量", "采购集中度", "原材料价格波动率"]
+      }
+    }
+  },
+
+  "generic_strategies": {
+    "cost_leadership": {
+      "name": "成本领先",
+      "description": "在整个行业服务范围内，通过最低成本提供标准化产品/服务",
+      "sustainability_conditions": ["规模优势持续扩大", "学习曲线领先竞争对手", "资产利用效率行业最高"],
+      "financial_signatures": ["毛利率低于行业但净利率高", "资产周转率高", "资本开支高但单位成本低"],
+      "investment_implication": "关注规模是否可持续扩大；市场份额见顶时成本优势消失",
+      "moat_type": "cost_advantage"
+    },
+    "differentiation": {
+      "name": "差异化",
+      "description": "在整个行业服务范围内，通过独特价值获得溢价，买方认为其他产品无法替代",
+      "sustainability_conditions": ["品牌认知度持续领先", "产品创新速度快于竞争者", "客户转换成本高"],
+      "financial_signatures": ["毛利率显著高于行业均值", "广告/研发投入持续", "定价权（量价齐升）"],
+      "investment_implication": "费雪框架最适用；关注ROE是否来自真实差异化而非财务杠杆",
+      "moat_type": "brand_or_switching_cost"
+    },
+    "focus_cost": {
+      "name": "专注-成本领先",
+      "description": "在特定细分市场内实现成本领先",
+      "sustainability_conditions": ["细分市场需求持续存在", "大公司难以服务该细分"],
+      "financial_signatures": ["细分市场份额高", "毛利率接近行业均值但稳定"],
+      "investment_implication": "注意细分市场是否足够大、是否有被主流市场蚕食风险",
+      "moat_type": "niche_cost"
+    },
+    "focus_differentiation": {
+      "name": "专注-差异化",
+      "description": "在特定细分市场内提供独特价值",
+      "sustainability_conditions": ["客户需求高度特殊化", "大公司不愿服务该细分"],
+      "financial_signatures": ["毛利率高于行业均值", "客户集中度偏高但粘性强"],
+      "investment_implication": "卡拉曼框架适用；关注细分市场规模边界和竞争者模仿速度",
+      "moat_type": "niche_differentiation"
+    },
+    "stuck_in_middle": {
+      "name": "夹在中间",
+      "description": "既未获得成本领先也未获得差异化，战略模糊",
+      "sustainability_conditions": [],
+      "financial_signatures": ["ROE低于资本成本", "毛利率接近行业最低", "市场份额持续流失"],
+      "investment_implication": "格雷厄姆和施洛斯均会回避；即使低估也需要更大安全边际，且需催化剂",
+      "moat_type": "none"
+    }
+  },
+
+  "value_chain_template": {
+    "primary_activities": {
+      "inbound_logistics": {
+        "name": "内部后勤",
+        "questions": ["原材料获取是否有稳定低成本来源？", "库存管理是否高效？"],
+        "strength_signals": ["库存周转率高于行业", "原材料采购成本优势"]
+      },
+      "operations": {
+        "name": "生产运营",
+        "questions": ["生产效率是否行业领先？", "品控水平如何？", "自动化程度？"],
+        "strength_signals": ["产能利用率高", "产品缺陷率低", "单位生产成本持续下降"]
+      },
+      "outbound_logistics": {
+        "name": "外部后勤",
+        "questions": ["配送网络是否是竞争壁垒？", "交货期是否行业最优？"],
+        "strength_signals": ["物流成本/收入比低", "配送网络覆盖度高"]
+      },
+      "marketing_sales": {
+        "name": "市场营销与销售",
+        "questions": ["品牌溢价是否可量化？", "销售团队效率如何？", "渠道控制力？"],
+        "strength_signals": ["营销ROI高于行业", "渠道独占性", "NPS高且上升"]
+      },
+      "service": {
+        "name": "售后服务",
+        "questions": ["客户服务是否创造转换成本？", "售后是否是差异化来源？"],
+        "strength_signals": ["客户留存率高", "续费率/复购率高", "ARPU持续增长"]
+      }
+    },
+    "support_activities": {
+      "infrastructure": {
+        "name": "基础设施/管理",
+        "questions": ["管理层质量如何？", "财务管控能力？", "企业文化是否支持战略？"],
+        "strength_signals": ["高管稳定性", "资本配置历史优秀", "费雪管理层评分高"]
+      },
+      "hr_management": {
+        "name": "人力资源管理",
+        "questions": ["人才吸引和留存能力？", "薪酬激励是否与长期利益对齐？"],
+        "strength_signals": ["员工流失率低于行业", "Glassdoor评分高", "核心人才稳定"]
+      },
+      "technology": {
+        "name": "技术开发",
+        "questions": ["研发投入是否高效转化？", "专利布局是否形成壁垒？"],
+        "strength_signals": ["研发/收入比持续投入", "专利数量及引用率", "新产品收入占比"]
+      },
+      "procurement": {
+        "name": "采购",
+        "questions": ["采购能力是否形成成本优势？", "供应商关系是否稳定？"],
+        "strength_signals": ["采购成本低于同行", "长期供应合同", "供应商多元化"]
+      }
+    }
+  },
+
+  "concept_mapping_to_investment": {
+    "description": "将竞争层分析结论翻译为投资层所需的输入参数",
+    "mappings": [
+      {
+        "competitive_output": "五力总分 5-10（极高吸引力）",
+        "investment_inputs": {
+          "moat_width": "wide",
+          "industry_attractiveness": "high",
+          "required_safety_margin_adjustment": -0.05,
+          "dcf_terminal_growth_adjustment": 0.005,
+          "holding_period_bias": "long"
+        }
+      },
+      {
+        "competitive_output": "五力总分 11-15（中等吸引力）",
+        "investment_inputs": {
+          "moat_width": "narrow",
+          "industry_attractiveness": "medium",
+          "required_safety_margin_adjustment": 0.0,
+          "dcf_terminal_growth_adjustment": 0.0,
+          "holding_period_bias": "medium"
+        }
+      },
+      {
+        "competitive_output": "五力总分 16-20（低吸引力）",
+        "investment_inputs": {
+          "moat_width": "narrow",
+          "industry_attractiveness": "low",
+          "required_safety_margin_adjustment": 0.10,
+          "dcf_terminal_growth_adjustment": -0.005,
+          "holding_period_bias": "short"
+        }
+      },
+      {
+        "competitive_output": "五力总分 21-25（极差吸引力）",
+        "investment_inputs": {
+          "moat_width": "none",
+          "industry_attractiveness": "very_low",
+          "required_safety_margin_adjustment": 0.20,
+          "dcf_terminal_growth_adjustment": -0.01,
+          "holding_period_bias": "event_driven_only"
+        }
+      },
+      {
+        "competitive_output": "通用战略 = 差异化",
+        "investment_inputs": {
+          "pricing_power": "strong",
+          "fisher_framework_applicability": "high",
+          "graham_framework_applicability": "medium",
+          "company_quality_floor": "good"
+        }
+      },
+      {
+        "competitive_output": "通用战略 = 成本领先",
+        "investment_inputs": {
+          "pricing_power": "weak_but_volume_protected",
+          "fisher_framework_applicability": "medium",
+          "schloss_framework_applicability": "high",
+          "company_quality_floor": "ordinary"
+        }
+      },
+      {
+        "competitive_output": "通用战略 = 夹在中间",
+        "investment_inputs": {
+          "pricing_power": "none",
+          "requires_catalyst": true,
+          "company_quality_floor": "ordinary",
+          "klarman_framework_required": true,
+          "min_safety_margin_override": 0.40
+        }
+      },
+      {
+        "competitive_output": "价值链强点 = 品牌+渠道",
+        "investment_inputs": {
+          "moat_type": "brand_switching_cost",
+          "fisher_scuttlebutt_focus": ["品牌溢价率", "渠道控制力", "客户留存率"],
+          "key_risk": "品牌老化或渠道被颠覆"
+        }
+      },
+      {
+        "competitive_output": "价值链强点 = 技术+研发",
+        "investment_inputs": {
+          "moat_type": "technology_patent",
+          "fisher_scuttlebutt_focus": ["研发/收入比趋势", "专利到期时间", "竞争者技术追赶速度"],
+          "key_risk": "技术颠覆或专利到期"
+        }
+      },
+      {
+        "competitive_output": "价值链强点 = 规模+成本",
+        "investment_inputs": {
+          "moat_type": "cost_advantage",
+          "schloss_framework_applicability": "high",
+          "key_risk": "市场份额见顶后规模优势消失"
+        }
+      }
+    ]
+  },
+
+  "cross_layer_conflict_rules": [
+    {
+      "id": "CLC_01",
+      "topic": "好行业差公司 vs 差行业好公司",
+      "porter_view": "应优先选择进入高吸引力行业（五力结构好），即使需要支付溢价",
+      "graham_view": "行业不重要，只要价格足够低，任何行业的低估股都有价值",
+      "resolution": "两者均有历史验证，但风险不同：差行业低估股容易成为价值陷阱；好行业高估股容易透支未来收益。最优解：好行业中的低估股（五力总分<15 且PE<格雷厄姆标准）",
+      "decision_matrix": {
+        "good_industry_undervalued": "强烈推荐，两个框架均支持",
+        "good_industry_fair_valued": "费雪/卡拉曼框架支持，格雷厄姆保留意见",
+        "bad_industry_deeply_undervalued": "仅施洛斯/格雷厄姆支持，需要更大安全边际(+20%)且要求催化剂",
+        "bad_industry_fair_valued": "所有框架均回避"
+      }
+    },
+    {
+      "id": "CLC_02",
+      "topic": "竞争优势溢价 vs 安全边际纪律",
+      "porter_view": "差异化战略成功的公司理应获得持续的估值溢价",
+      "klarman_view": "无论竞争优势多强，过高的买入价格是本金损失的最大来源",
+      "resolution": "用竞争层结论调整安全边际要求，而非取消安全边际：宽护城河将基准安全边际从30%降至20%；窄护城河维持30%；无护城河提高至40%+",
+      "formula": "实际要求安全边际 = 基准安全边际(30%) + 行业吸引力调整 + 市场环境调整"
+    },
+    {
+      "id": "CLC_03",
+      "topic": "价值链分析深度 vs Scuttlebutt调研",
+      "porter_view": "系统性价值链框架优先，结构决定行为",
+      "fisher_view": "一手信息（客户/供应商/竞争对手访谈）比框架分析更可靠",
+      "resolution": "两步法：先用价值链框架定位竞争优势所在环节（哪里是关键？），再用Scuttlebutt访谈验证该环节是否真实存在优势（优势有多稳固？）"
+    }
+  ]
+}

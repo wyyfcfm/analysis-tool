@@ -1,0 +1,60 @@
+{
+  "description": "批量分析示例 - 修改后运行：python main.py --batch examples/batch_input.json",
+  "companies": [
+    {
+      "company_name": "贵州茅台",
+      "ticker": "600519",
+      "industry_hint": "食品饮料",
+      "pb": 9.5,
+      "pe": 28.0,
+      "peg": 1.2,
+      "roe": 30.0,
+      "debt_ratio": 18.0,
+      "revenue_growth": 15.0,
+      "cape": 22.0,
+      "rate": 2.3,
+      "cpi": 0.5,
+      "sentiment": 50,
+      "investor_type": "ordinary",
+      "time_availability": "limited",
+      "question": "当前估值是否合理，值得买入吗？"
+    },
+    {
+      "company_name": "招商银行",
+      "ticker": "600036",
+      "industry_hint": "银行",
+      "pb": 1.1,
+      "pe": 6.5,
+      "roe": 16.5,
+      "debt_ratio": 92.0,
+      "npl_ratio": 0.95,
+      "dividend_years": 20,
+      "cape": 22.0,
+      "rate": 2.3,
+      "cpi": 0.5,
+      "sentiment": 50,
+      "investor_type": "ordinary",
+      "time_availability": "limited",
+      "question": "格雷厄姆的防御型标准是否适用于银行股？"
+    },
+    {
+      "company_name": "宁德时代",
+      "ticker": "300750",
+      "industry_hint": "新能源科技",
+      "pb": 4.8,
+      "pe": 22.0,
+      "peg": 0.7,
+      "roe": 18.0,
+      "debt_ratio": 55.0,
+      "revenue_growth": 28.0,
+      "rd_ratio": 7.5,
+      "cape": 22.0,
+      "rate": 2.3,
+      "cpi": 0.5,
+      "sentiment": 55,
+      "investor_type": "professional",
+      "time_availability": "sufficient",
+      "question": "费雪的成长股框架如何评价这家公司？"
+    }
+  ]
+}
